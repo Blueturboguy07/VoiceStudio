@@ -1,5 +1,5 @@
 // "Report a Bug" for an app whose window is a web page: the round button and the page. No dependencies.
-// Load it with <script src>, import './publik-report.js' or require(). It always sets globalThis.PublikReport.
+// Load it with <script src> or as a module. It always sets globalThis.PublikReport.
 (() => {
   'use strict'
   const APP_SLUG = "voicestudio" // Write the slug of the publik listing here, in double quotes. The publik scan reads this line.

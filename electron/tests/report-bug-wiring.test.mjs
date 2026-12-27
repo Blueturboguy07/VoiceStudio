@@ -18,3 +18,12 @@ test('the menus, the sign-in window and the title bar have it', () => {
   assert.match(read('renderer/src/components/app-shell/account-corner.tsx'), /<BugButton \/>/);
   assert.match(read('renderer/src/lib/publik-report.js'), /const APP_SLUG = .voicestudio./);
 });
+
+// publik-gate.ts puts this file into the main process as text. The build (electron-vite, ESMStaticImportRe)
+// takes an import statement in that text for a real one, and then writes an empty out/main/index.js.
+test('the page file has no words that look like an import statement', () => {
+  assert.doesNotMatch(
+    read('renderer/src/lib/publik-report.js'),
+    /(?<=\s|^|;)import\s*([\s"']*[\p{L}\p{M}\w\t\n\r $*,/{}@.]+from\s*)?["'][^"']+["']/mu,
+  );
+});
