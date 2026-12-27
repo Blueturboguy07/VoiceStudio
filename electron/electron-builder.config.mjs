@@ -243,7 +243,7 @@ export default {
       desktopActions: {
         ReportABug: {
           Name: 'Report a Bug',
-          Exec: `${packaging.linuxTargets.includes('deb') ? `/opt/${PRODUCT_NAME}/${packaging.linuxExecutableName ?? 'voicestudio'}` : 'AppRun'} --report-a-bug`,
+          Exec: `${packaging.linuxTargets.includes('deb') ? `/opt/${PRODUCT_NAME}/${packaging.linuxExecutableName ?? 'voicestudio-electron'}` : 'AppRun'} --report-a-bug`,
         },
       },
     },
