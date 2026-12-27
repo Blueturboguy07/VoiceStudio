@@ -237,6 +237,16 @@ export default {
     target: packaging.linuxTargets,
     ...(packaging.linuxExecutableName ? { executableName: packaging.linuxExecutableName } : {}),
     category: 'Audio',
+    // "Report a Bug" on the menu of the app's icon (main/publik-report.js reads the argument).
+    desktop: {
+      entry: { Actions: 'ReportABug;' },
+      desktopActions: {
+        ReportABug: {
+          Name: 'Report a Bug',
+          Exec: `${packaging.linuxTargets.includes('deb') ? `/opt/${PRODUCT_NAME}/${packaging.linuxExecutableName ?? 'voicestudio'}` : 'AppRun'} --report-a-bug`,
+        },
+      },
+    },
   },
   ...(packaging.snapcraft ? { snapcraft: packaging.snapcraft } : {}),
   publish: packaging.publish,

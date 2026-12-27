@@ -4344,5 +4344,28 @@
     "nextMemory": "Cet appareil manque de mémoire. Choisissez un profil plus léger dans Paramètres → Performances, puis réessayez.",
     "downloads": "Téléchargements",
     "activeCount": "Téléchargements en cours : {{count}}"
+  },
+  "publikReport": {
+    "title": "Signaler un bug",
+    "close": "Fermer",
+    "what": "Qu’est-ce qui n’a pas marché ?",
+    "whatHint": "Qu’avez-vous fait ? Que s’est-il passé ? Qu’attendiez-vous ?",
+    "pictures": "Captures d’écran (facultatif)",
+    "picture": "Capture d’écran",
+    "add": "Ajouter une capture",
+    "remove": "Retirer la capture",
+    "badPicture": "Cette image ne s’ouvre pas.",
+    "email": "E-mail (facultatif)",
+    "emailHint": "Nous vous écrivons quand c’est corrigé",
+    "badEmail": "Vérifiez l’adresse e-mail.",
+    "also": "Également envoyé :",
+    "key": "La clé publik de cette application est aussi envoyée, s’il y en a une. Si vous êtes connecté, nous pouvons répondre à votre compte publik.",
+    "send": "Envoyer le rapport",
+    "sending": "Envoi...",
+    "sent": "Rapport envoyé",
+    "thanks": "Merci. Il est maintenant entre les mains de l’équipe de {app}.",
+    "done": "Terminé",
+    "failed": "Le rapport n’a pas été envoyé. Vérifiez votre connexion internet et réessayez.",
+    "kept": "Votre texte reste ici."
   }
 }

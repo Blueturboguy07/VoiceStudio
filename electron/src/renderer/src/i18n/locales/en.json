@@ -4342,5 +4342,28 @@
     "nextMemory": "This device ran out of memory. Choose a lighter profile in Settings → Performance, then retry.",
     "downloads": "Downloads",
     "activeCount": "Downloads in progress: {{count}}"
+  },
+  "publikReport": {
+    "title": "Report a Bug",
+    "close": "Close",
+    "what": "What went wrong?",
+    "whatHint": "What did you do? What happened? What did you expect?",
+    "pictures": "Screenshots (optional)",
+    "picture": "Screenshot",
+    "add": "Add Screenshot",
+    "remove": "Remove Screenshot",
+    "badPicture": "This picture does not open.",
+    "email": "Email (optional)",
+    "emailHint": "We write to you when it is fixed",
+    "badEmail": "Check the email address.",
+    "also": "Also sent:",
+    "key": "The publik key of this app goes with it too, if there is one. When you are signed in, we can then answer to your publik account.",
+    "send": "Send Report",
+    "sending": "Sending...",
+    "sent": "Report sent",
+    "thanks": "Thank you. It is now with the people who build {app}.",
+    "done": "Done",
+    "failed": "The report was not sent. Check your internet connection and try again.",
+    "kept": "Your text stays here."
   }
 }

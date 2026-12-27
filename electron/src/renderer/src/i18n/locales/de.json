@@ -4342,5 +4342,28 @@
     "nextMemory": "Dem Gerät ist der Speicher ausgegangen. Wähle unter Einstellungen → Leistung ein leichteres Profil und versuche es dann erneut.",
     "downloads": "Downloads",
     "activeCount": "Laufende Downloads: {{count}}"
+  },
+  "publikReport": {
+    "title": "Fehler melden",
+    "close": "Schließen",
+    "what": "Was ist schiefgelaufen?",
+    "whatHint": "Was hast du getan? Was ist passiert? Was hast du erwartet?",
+    "pictures": "Bildschirmfotos (optional)",
+    "picture": "Bildschirmfoto",
+    "add": "Bildschirmfoto hinzufügen",
+    "remove": "Bildschirmfoto entfernen",
+    "badPicture": "Dieses Bild lässt sich nicht öffnen.",
+    "email": "E-Mail (optional)",
+    "emailHint": "Wir schreiben dir, wenn es behoben ist",
+    "badEmail": "Prüfe die E-Mail-Adresse.",
+    "also": "Außerdem gesendet:",
+    "key": "Der publik-Schlüssel dieser App wird mitgesendet, falls vorhanden. Wenn du angemeldet bist, können wir an dein publik-Konto antworten.",
+    "send": "Bericht senden",
+    "sending": "Wird gesendet...",
+    "sent": "Bericht gesendet",
+    "thanks": "Danke. Er liegt jetzt bei den Leuten, die {app} entwickeln.",
+    "done": "Fertig",
+    "failed": "Der Bericht wurde nicht gesendet. Prüfe deine Internetverbindung und versuche es erneut.",
+    "kept": "Dein Text bleibt hier."
   }
 }

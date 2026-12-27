@@ -4342,5 +4342,28 @@
     "nextMemory": "Enheten fick slut på minne. Välj en lättare profil under Inställningar → Prestanda och försök sedan igen.",
     "downloads": "Nedladdningar",
     "activeCount": "Pågående nedladdningar: {{count}}"
+  },
+  "publikReport": {
+    "title": "Rapportera en bugg",
+    "close": "Stäng",
+    "what": "Vad gick fel?",
+    "whatHint": "Vad gjorde du? Vad hände? Vad hade du väntat dig?",
+    "pictures": "Skärmbilder (valfritt)",
+    "picture": "Skärmbild",
+    "add": "Lägg till skärmbild",
+    "remove": "Ta bort skärmbild",
+    "badPicture": "Den här bilden går inte att öppna.",
+    "email": "E-post (valfritt)",
+    "emailHint": "Vi skriver till dig när det är åtgärdat",
+    "badEmail": "Kontrollera e-postadressen.",
+    "also": "Skickas också:",
+    "key": "Appens publik-nyckel skickas också med, om den finns. Om du är inloggad kan vi svara till ditt publik-konto.",
+    "send": "Skicka rapport",
+    "sending": "Skickar...",
+    "sent": "Rapporten skickades",
+    "thanks": "Tack. Den finns nu hos dem som utvecklar {app}.",
+    "done": "Klar",
+    "failed": "Rapporten skickades inte. Kontrollera internetanslutningen och försök igen.",
+    "kept": "Din text finns kvar här."
   }
 }

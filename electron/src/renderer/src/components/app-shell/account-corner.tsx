@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { isMac } from '@/components/bridge';
+import { reportOptions } from '@/lib/report-bug';
 import { cn } from '@/lib/utils';
 import { AccountMenu } from './account-menu';
 import { SystemNotifications } from './system-notifications';
@@ -8,9 +9,20 @@ const SPACE_VAR = '--corner-space';
 /** Clear space kept between a page's own title bar buttons and the corner. */
 const CORNER_GAP = 12;
 
+/** The bug button of publik, in the app's own place for it. */
+function BugButton() {
+  const place = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    // jsdom (unit tests) has no matchMedia.
+    if (typeof window.matchMedia !== 'function') return;
+    return PublikReport.mount({ ...reportOptions, target: place.current });
+  }, []);
+  return <span ref={place} data-slot="report-bug" className="flex" />;
+}
+
 /**
  * The window's top-right corner, on every page: the account control (photo and
- * name, or Sign in) with the notifications bell to its right.
+ * name, or Sign in) with the notifications bell to its right, and left of them the bug button.
  *
  * Windows/Linux draw their window buttons over the right 148px (titleBarOverlay),
  * so the corner sits just left of them; on macOS it sits at the edge. While it
@@ -50,6 +62,7 @@ export function AccountCorner({ notificationsEnabled }: { notificationsEnabled: 
         isMac() ? 'right-3.5' : 'right-[148px]',
       )}
     >
+      <BugButton />
       <AccountMenu />
       <SystemNotifications enabled={notificationsEnabled} titlebar />
     </div>

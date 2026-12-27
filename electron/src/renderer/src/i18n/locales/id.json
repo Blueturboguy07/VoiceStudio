@@ -4342,5 +4342,28 @@
     "nextMemory": "Perangkat ini kehabisan memori. Pilih profil yang lebih ringan di Pengaturan → Performa, lalu coba lagi.",
     "downloads": "Unduhan",
     "activeCount": "Unduhan berjalan: {{count}}"
+  },
+  "publikReport": {
+    "title": "Laporkan bug",
+    "close": "Tutup",
+    "what": "Apa yang salah?",
+    "whatHint": "Apa yang Anda lakukan? Apa yang terjadi? Apa yang Anda harapkan?",
+    "pictures": "Tangkapan layar (opsional)",
+    "picture": "Tangkapan layar",
+    "add": "Tambah tangkapan layar",
+    "remove": "Hapus tangkapan layar",
+    "badPicture": "Gambar ini tidak bisa dibuka.",
+    "email": "Email (opsional)",
+    "emailHint": "Kami akan menulis kepada Anda setelah diperbaiki",
+    "badEmail": "Periksa alamat email.",
+    "also": "Juga dikirim:",
+    "key": "Kunci publik aplikasi ini juga dikirim, jika ada. Jika Anda sudah masuk, kami dapat membalas ke akun publik Anda.",
+    "send": "Kirim laporan",
+    "sending": "Mengirim...",
+    "sent": "Laporan terkirim",
+    "thanks": "Terima kasih. Sekarang sudah diterima pembuat {app}.",
+    "done": "Selesai",
+    "failed": "Laporan tidak terkirim. Periksa koneksi internet Anda lalu coba lagi.",
+    "kept": "Teks Anda tetap di sini."
   }
 }

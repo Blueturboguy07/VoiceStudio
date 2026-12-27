@@ -10,10 +10,13 @@ import './hooks/use-appearance';
 import { App } from './app';
 import { installPreloadRecovery } from './lib/preload-recovery';
 import { installGlobalErrorRecovery } from './lib/global-error-recovery';
+import { setupReportBug } from './lib/report-bug';
 
 installConsoleCapture();
 installGlobalErrorRecovery();
 installPreloadRecovery();
+// Not in the small dictation window.
+if (window.location.hash !== '#/capture') setupReportBug();
 
 createRoot(document.getElementById('root')!).render(
   window.location.hash === '#/capture' ? (
