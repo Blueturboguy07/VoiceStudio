@@ -4350,5 +4350,28 @@
     "nextMemory": "Na tym urządzeniu zabrakło pamięci. Wybierz lżejszy profil w Ustawienia → Wydajność, a potem spróbuj ponownie.",
     "downloads": "Pobieranie",
     "activeCount": "Trwające pobierania: {{count}}"
+  },
+  "publikReport": {
+    "title": "Zgłoś błąd",
+    "close": "Zamknij",
+    "what": "Co poszło nie tak?",
+    "whatHint": "Co robiłeś? Co się stało? Czego oczekiwałeś?",
+    "pictures": "Zrzuty ekranu (opcjonalnie)",
+    "picture": "Zrzut ekranu",
+    "add": "Dodaj zrzut ekranu",
+    "remove": "Usuń zrzut ekranu",
+    "badPicture": "Ten obraz się nie otwiera.",
+    "email": "E-mail (opcjonalnie)",
+    "emailHint": "Napiszemy, gdy błąd zostanie naprawiony",
+    "badEmail": "Sprawdź adres e-mail.",
+    "also": "Wysyłane również:",
+    "key": "Jeśli ta aplikacja ma klucz publik, też zostanie wysłany. Gdy jesteś zalogowany, możemy odpowiedzieć na Twoje konto publik.",
+    "send": "Wyślij zgłoszenie",
+    "sending": "Wysyłanie...",
+    "sent": "Zgłoszenie wysłane",
+    "thanks": "Dziękujemy. Trafiło do twórców {app}.",
+    "done": "Gotowe",
+    "failed": "Zgłoszenie nie zostało wysłane. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "kept": "Twój tekst zostaje tutaj."
   }
 }

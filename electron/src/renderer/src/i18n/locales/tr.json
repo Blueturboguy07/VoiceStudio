@@ -4342,5 +4342,28 @@
     "nextMemory": "Bu cihazın belleği yetmedi. Ayarlar → Performans bölümünden daha hafif bir profil seçin, ardından yeniden deneyin.",
     "downloads": "İndirmeler",
     "activeCount": "Süren indirmeler: {{count}}"
+  },
+  "publikReport": {
+    "title": "Hata bildir",
+    "close": "Kapat",
+    "what": "Ne ters gitti?",
+    "whatHint": "Ne yaptınız? Ne oldu? Ne bekliyordunuz?",
+    "pictures": "Ekran görüntüleri (isteğe bağlı)",
+    "picture": "Ekran görüntüsü",
+    "add": "Ekran görüntüsü ekle",
+    "remove": "Ekran görüntüsünü kaldır",
+    "badPicture": "Bu resim açılmıyor.",
+    "email": "E-posta (isteğe bağlı)",
+    "emailHint": "Düzelince size yazarız",
+    "badEmail": "E-posta adresini kontrol edin.",
+    "also": "Ayrıca gönderilen:",
+    "key": "Varsa bu uygulamanın publik anahtarı da gönderilir. Oturum açtıysanız publik hesabınıza yanıt verebiliriz.",
+    "send": "Raporu gönder",
+    "sending": "Gönderiliyor...",
+    "sent": "Rapor gönderildi",
+    "thanks": "Teşekkürler. Artık {app} uygulamasını geliştirenlerde.",
+    "done": "Bitti",
+    "failed": "Rapor gönderilmedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
+    "kept": "Metniniz burada kalır."
   }
 }

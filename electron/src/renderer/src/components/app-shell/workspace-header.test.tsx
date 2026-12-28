@@ -47,6 +47,11 @@ it('shows the title once: in the page pane while it is open, in the shell otherw
   expect(header()).toHaveAttribute('data-title', 'shell');
 });
 
+it('keeps space for the bug button and the bell on macOS, on every page', () => {
+  render(<Page />);
+  expect(header()).toHaveClass('account-corner-safe');
+});
+
 it('keeps every header control on the 28px title bar row', () => {
   render(<Page />);
   expect(screen.getByRole('button', { name: 'preferences.search' })).toHaveClass('h-7');

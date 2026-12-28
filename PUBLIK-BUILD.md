@@ -11,9 +11,14 @@ The source is upstream tag `v0.5.7` (commit `beeaae08204f0de5f49d4a087ef2b0ea8fe
 | Change | Files |
 |---|---|
 | Sign in with publik when the desktop app starts, and usage counts (the publik module) | `electron/src/main/publik.ts`, `electron/src/main/publik-gate.ts`, `electron/src/main/publik-gate-preload.cjs`, `electron/src/main/index.ts`, `electron/src/main/publik-gate-order.test.ts`, `electron/electron-builder.config.mjs`, `.gitignore` |
+| Report a Bug (below) | `electron/src/main/publik-report.js`, `electron/src/renderer/src/lib/publik-report.js`, `electron/src/renderer/src/lib/report-bug.ts`, `electron/src/renderer/src/components/report-bug.tsx` |
 | A build workflow for this fork, with launch checks against a fake publik | `.github/workflows/publik-build.yml`, `.github/scripts/publik-self-test.cjs`, `.github/scripts/publik-gate-smoke.mjs` |
 | No workflow starts from a tag or from a published release | `.github/workflows/electron-release.yml`, `snap-store.yml`, `docker.yml` |
 | This note and a README section | `PUBLIK-BUILD.md`, `README.md` |
+
+## Report a Bug
+
+A button at the top right of every page and of the sign-in window opens the page "Report a Bug". The Help menu, the tray menu, the Dock menu (Mac), the taskbar menu (Windows) and the launcher action (Linux) open it too. The report goes to `https://publikhq.com/api/report` only when you press Send Report. It holds your text, up to 3 pictures that you choose, your email if you give it, and the lines under "Also sent". No log lines, no audio, no text for speech, no names of voices or files are added.
 
 Nothing else is changed. The app version stays `0.5.7`.
 
@@ -21,6 +26,7 @@ Nothing else is changed. The app version stays `0.5.7`.
 
 | Tag | What changed |
 |---|---|
+| `v0.5.7-publik.3` | Report a Bug: a button at the top right, on the sign-in window and on the app's icon opens a page that goes to publik. It replaces the report form that opened a GitHub issue with system facts and log lines. |
 | `v0.5.7-publik.2` | The app opens with Sign in with publik. The publik module replaces the telemetry v1 client: one file holds the sign-in and the usage counts, and a count carries this computer's publik key. |
 | `v0.5.7-publik.1` | Usage counts (publik telemetry v1), with a random install ID only. |
 

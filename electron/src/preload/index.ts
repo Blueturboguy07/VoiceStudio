@@ -163,3 +163,14 @@ const bridge: VoiceStudioBridge = {
 };
 
 contextBridge.exposeInMainWorld('voicestudio', bridge);
+
+// "Report a Bug": the call goes through the main process (main/publik-report.js).
+contextBridge.exposeInMainWorld('publikReportBridge', {
+  info: ipcRenderer.sendSync('publik-report:info'),
+  send: (report: unknown) => ipcRenderer.invoke('publik-report:send', report),
+  keep: (draft: unknown) => ipcRenderer.send('publik-report:draft', draft),
+  onOpen: (open: () => void) => {
+    ipcRenderer.on('publik-report:open', () => open());
+    ipcRenderer.send('publik-report:ready');
+  },
+});

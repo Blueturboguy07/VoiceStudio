@@ -4342,5 +4342,28 @@
     "nextMemory": "Thiết bị này đã hết bộ nhớ. Chọn hồ sơ nhẹ hơn trong Cài đặt → Hiệu suất, rồi thử lại.",
     "downloads": "Tải xuống",
     "activeCount": "Đang tải xuống: {{count}}"
+  },
+  "publikReport": {
+    "title": "Báo lỗi",
+    "close": "Đóng",
+    "what": "Đã xảy ra lỗi gì?",
+    "whatHint": "Bạn đã làm gì? Điều gì đã xảy ra? Bạn mong đợi điều gì?",
+    "pictures": "Ảnh chụp màn hình (không bắt buộc)",
+    "picture": "Ảnh chụp màn hình",
+    "add": "Thêm ảnh chụp",
+    "remove": "Xóa ảnh chụp",
+    "badPicture": "Không mở được ảnh này.",
+    "email": "Email (không bắt buộc)",
+    "emailHint": "Chúng tôi sẽ viết cho bạn khi lỗi được sửa",
+    "badEmail": "Hãy kiểm tra địa chỉ email.",
+    "also": "Cũng được gửi:",
+    "key": "Khóa publik của ứng dụng này cũng được gửi, nếu có. Khi bạn đã đăng nhập, chúng tôi có thể trả lời vào tài khoản publik của bạn.",
+    "send": "Gửi báo cáo",
+    "sending": "Đang gửi...",
+    "sent": "Đã gửi báo cáo",
+    "thanks": "Cảm ơn bạn. Người phát triển {app} đã nhận được.",
+    "done": "Xong",
+    "failed": "Chưa gửi được báo cáo. Hãy kiểm tra kết nối internet rồi thử lại.",
+    "kept": "Nội dung của bạn vẫn còn ở đây."
   }
 }

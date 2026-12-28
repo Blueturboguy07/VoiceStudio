@@ -34,11 +34,14 @@ it('sits left of the Windows/Linux window buttons, and at the corner on macOS', 
   const corner = () => document.querySelector('[data-slot="account-corner"]')!;
   expect(corner().className).toMatch(/fixed/);
   expect(corner().className).toMatch(/app-no-drag/);
-  expect(corner().className).toMatch(/right-\[148px\]/);
+  expect(corner().className).toMatch(/ right-\[148px\]/);
+  // Arabic: left of the title of the side panel, which is on the right there.
+  expect(corner().className).toMatch(/rtl:right-\[172px\]/);
   unmount();
   mock.mac = true;
   render(<AccountCorner notificationsEnabled={false} />);
   expect(corner().className).toMatch(/right-3\.5/);
+  expect(corner().className).toMatch(/rtl:right-\[172px\]/);
 });
 
 it('reserves title-bar space while it shows and frees it when it goes', () => {

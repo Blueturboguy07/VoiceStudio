@@ -222,6 +222,11 @@
 .account-corner-safe {
   padding-right: calc(0.875rem + var(--corner-space, 0px));
 }
+/* Right to left: the corner is at 172px (account-corner.tsx), and the 48px navigation column is there too. */
+[dir='rtl'] .macos-notification-safe-area main .workspace-titlebar,
+[dir='rtl'] .account-corner-safe {
+  padding-right: calc(124px + var(--corner-space, 0px));
+}
 
 /* Keep the Lucide family visually consistent across controls and pane headings. */
 @layer base {

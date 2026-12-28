@@ -15,6 +15,8 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { GateAction, GateScreen, GateUI } from './publik';
+// The button "Report a Bug" of the sign-in window: the page is a data: address and cannot load a file.
+import REPORT from '../renderer/src/lib/publik-report.js?raw';
 
 // This module is bundled into out/main/index.js. electron-builder ships the preload as a plain
 // file (`files` in electron-builder.config.mjs), at src/main/ next to out/ in app.asar.
@@ -68,7 +70,9 @@ function page(screen: GateScreen, appName: string): string {
 <p>${esc(screen.body)}</p>
 ${screen.note ? `<p class="note">${esc(screen.note)}</p>` : ''}
 <div class="buttons">${buttons}</div>
-</main><script>
+</main><script>${REPORT}</script><script>
+  PublikReport.mount({ errors: false, pages: ["${esc(screen.id)}"], colors: { light: { bg: "#fafafa", surface: "#ededed", text: "#1b1b1b" }, dark: { bg: "#1e1e1e", surface: "#2c2c2c", text: "#ececec", line: "#484848" } } });
+</script><script>
   for (const b of document.querySelectorAll("button")) {
     b.addEventListener("click", () => { if (window.publikGate) window.publikGate.press(b.dataset.action); });
   }

@@ -4344,5 +4344,28 @@
     "nextMemory": "Este dispositivo se quedó sin memoria. Elige un perfil más ligero en Ajustes → Rendimiento y vuelve a intentarlo.",
     "downloads": "Descargas",
     "activeCount": "Descargas en curso: {{count}}"
+  },
+  "publikReport": {
+    "title": "Informar de un error",
+    "close": "Cerrar",
+    "what": "¿Qué falló?",
+    "whatHint": "¿Qué hiciste? ¿Qué pasó? ¿Qué esperabas?",
+    "pictures": "Capturas de pantalla (opcional)",
+    "picture": "Captura de pantalla",
+    "add": "Añadir captura",
+    "remove": "Quitar captura",
+    "badPicture": "Esta imagen no se abre.",
+    "email": "Correo electrónico (opcional)",
+    "emailHint": "Te escribimos cuando esté corregido",
+    "badEmail": "Revisa la dirección de correo.",
+    "also": "También se envía:",
+    "key": "La clave publik de esta app también se envía, si existe. Si has iniciado sesión, podemos responder a tu cuenta publik.",
+    "send": "Enviar informe",
+    "sending": "Enviando...",
+    "sent": "Informe enviado",
+    "thanks": "Gracias. Ya lo tienen quienes desarrollan {app}.",
+    "done": "Listo",
+    "failed": "El informe no se envió. Revisa tu conexión a internet e inténtalo de nuevo.",
+    "kept": "Tu texto se conserva aquí."
   }
 }

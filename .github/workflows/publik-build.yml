@@ -83,7 +83,7 @@ jobs:
         shell: bash
     env:
       # The n of the release tag v<version>-publik.<n> these files are for (the AppImage .zsync URL).
-      PUBLIK_BUILD: '2'
+      PUBLIK_BUILD: '3'
       VOICESTUDIO_RUST_TARGET: ${{ matrix.target }}
       VOICESTUDIO_UPDATE_CHANNEL: electron-stable-${{ matrix.platform }}-${{ matrix.arch }}
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'

@@ -4342,5 +4342,28 @@
     "nextMemory": "Dit apparaat heeft te weinig geheugen. Kies een lichter profiel via Instellingen → Prestaties en probeer het opnieuw.",
     "downloads": "Downloads",
     "activeCount": "Lopende downloads: {{count}}"
+  },
+  "publikReport": {
+    "title": "Een bug melden",
+    "close": "Sluiten",
+    "what": "Wat ging er mis?",
+    "whatHint": "Wat deed je? Wat gebeurde er? Wat had je verwacht?",
+    "pictures": "Schermafbeeldingen (optioneel)",
+    "picture": "Schermafbeelding",
+    "add": "Schermafbeelding toevoegen",
+    "remove": "Schermafbeelding verwijderen",
+    "badPicture": "Deze afbeelding kan niet worden geopend.",
+    "email": "E-mail (optioneel)",
+    "emailHint": "We mailen je als het is opgelost",
+    "badEmail": "Controleer het e-mailadres.",
+    "also": "Ook verzonden:",
+    "key": "De publik-sleutel van deze app gaat ook mee, als die er is. Als je bent ingelogd, kunnen we op je publik-account antwoorden.",
+    "send": "Melding versturen",
+    "sending": "Versturen...",
+    "sent": "Melding verzonden",
+    "thanks": "Bedankt. De makers van {app} hebben hem nu.",
+    "done": "Klaar",
+    "failed": "De melding is niet verzonden. Controleer je internetverbinding en probeer het opnieuw.",
+    "kept": "Je tekst blijft hier staan."
   }
 }

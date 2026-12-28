@@ -26,7 +26,8 @@ import { activateLiveWindow, isLiveWindow } from './window-safety';
 import { startAccount } from './account';
 import { installAppIdentity, installMacApplicationMenu } from './app-identity';
 import { APP_ID, PRODUCT_NAME } from '../../../config/app-config.mjs';
-import { ensureSignedIn } from './publik';
+import { APP_SLUG, ensureSignedIn, readCredential } from './publik';
+import { setupReport } from './publik-report.js';
 import { electronGateUI } from './publik-gate';
 
 // Packaged GUI launches can inherit a short-lived terminal pipe. When that
@@ -45,6 +46,17 @@ const BACKGROUND = '#0a0a0a';
 const OVERLAY = { color: '#00000000', symbolColor: '#737373', height: 52 };
 
 installAppIdentity(app);
+// Before ready: the Windows taskbar menu of the pinned icon belongs to this ID.
+if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
+// "Report a Bug" (PUBLIK-BUILD.md): the Help menu, the Dock menu, the taskbar menu and the call.
+// Before the first window and before the application menu. PUBLIK_ORIGIN: tests only.
+setupReport({
+  slug: APP_SLUG,
+  app: PRODUCT_NAME,
+  version: `${__APP_VERSION__}-publik.3`,
+  key: () => readCredential()?.key ?? null,
+  url: process.env.PUBLIK_ORIGIN && `${process.env.PUBLIK_ORIGIN}/api/report`,
+});
 registerAppScheme();
 
 const mainErrors = new MainErrorJournal(

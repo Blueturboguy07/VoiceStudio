@@ -47,6 +47,12 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+/* Not at the smallest window width: the title of the page needs the space beside the bug button. */
+@media (max-width: 1023px) {
+  .github-star-count {
+    display: none;
+  }
+}
 .github-star-shortcut:hover .github-star-count,
 .github-star-shortcut:focus-visible .github-star-count {
   color: var(--foreground);

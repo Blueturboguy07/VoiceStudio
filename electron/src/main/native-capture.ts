@@ -1,3 +1,4 @@
+import { reportItem } from './publik-report.js';
 import { createTrayIcon } from './tray-icon';
 import { readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
@@ -116,6 +117,7 @@ export function installNativeCapture(
         },
         { label: labels.settings, click: () => showMain('/settings') },
         { type: 'separator' },
+        reportItem(),
         { label: labels.exit, click: () => app.quit() },
       ]),
     );

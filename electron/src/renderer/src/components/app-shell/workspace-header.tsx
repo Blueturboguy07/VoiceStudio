@@ -48,7 +48,8 @@ export function WorkspaceHeader({ children }: { children: ReactNode }) {
       data-title={paneTitled ? 'pane' : 'shell'}
       className={cn(
         'workspace-titlebar flex shrink-0 items-center gap-3 border-b border-border/50 px-5',
-        !isMac() && 'native-controls-right',
+        // Also on /pro, where the Mac shell has no safe area of its own (app-shell.tsx).
+        isMac() ? 'account-corner-safe' : 'native-controls-right',
       )}
     >
       {!isMac() && <SidebarToggle />}
