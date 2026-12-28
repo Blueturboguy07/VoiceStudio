@@ -12,6 +12,7 @@ The source is upstream tag `v0.5.7` (commit `beeaae08204f0de5f49d4a087ef2b0ea8fe
 |---|---|
 | Sign in with publik when the desktop app starts, and usage counts (the publik module) | `electron/src/main/publik.ts`, `electron/src/main/publik-gate.ts`, `electron/src/main/publik-gate-preload.cjs`, `electron/src/main/index.ts`, `electron/src/main/publik-gate-order.test.ts`, `electron/electron-builder.config.mjs`, `.gitignore` |
 | Report a Bug (below) | `electron/src/main/publik-report.js`, `electron/src/renderer/src/lib/publik-report.js`, `electron/src/renderer/src/lib/report-bug.ts`, `electron/src/renderer/src/components/report-bug.tsx` |
+| Updates come from the releases of this fork (below) | `electron/src/main/updater.ts`, `electron/electron-builder.config.mjs`, `electron/scripts/embed-appimage-update.mjs`, `package.json` (`publikBuild`) |
 | A build workflow for this fork, with launch checks against a fake publik | `.github/workflows/publik-build.yml`, `.github/scripts/publik-self-test.cjs`, `.github/scripts/publik-gate-smoke.mjs` |
 | No workflow starts from a tag or from a published release | `.github/workflows/electron-release.yml`, `snap-store.yml`, `docker.yml` |
 | This note and a README section | `PUBLIK-BUILD.md`, `README.md` |
@@ -20,12 +21,13 @@ The source is upstream tag `v0.5.7` (commit `beeaae08204f0de5f49d4a087ef2b0ea8fe
 
 A button at the top right of every page and of the sign-in window opens the page "Report a Bug". The Help menu, the tray menu, the Dock menu (Mac), the taskbar menu (Windows) and the launcher action (Linux) open it too. The report goes to `https://publikhq.com/api/report` only when you press Send Report. It holds your text, up to 3 pictures that you choose, your email if you give it, and the lines under "Also sent". No log lines, no audio, no text for speech, no names of voices or files are added.
 
-Nothing else is changed. The app version stays `0.5.7`.
+Nothing else is changed. The upstream version stays `0.5.7`; the number of the publik build is `publikBuild` in `package.json`.
 
 ## Releases of this fork
 
 | Tag | What changed |
 |---|---|
+| `v0.5.7-publik.4` | The app gets its updates from the releases of this fork, not from upstream. |
 | `v0.5.7-publik.3` | Report a Bug: a button at the top right, on the sign-in window and on the app's icon opens a page that goes to publik. It replaces the report form that opened a GitHub issue with system facts and log lines. |
 | `v0.5.7-publik.2` | The app opens with Sign in with publik. The publik module replaces the telemetry v1 client: one file holds the sign-in and the usage counts, and a count carries this computer's publik key. |
 | `v0.5.7-publik.1` | Usage counts (publik telemetry v1), with a random install ID only. |
@@ -72,7 +74,8 @@ Details: https://publikhq.com/skills/telemetry.md
 - macOS: publik signs the app with its own Developer ID (team `R5R3ZS54LV`) and Apple notarizes it. Upstream signs its downloads with its own certificate.
 - Windows: the installer is not code-signed.
 - VoiceStudio's own analytics (PostHog) stays opt-in, as upstream. The upstream release build gets its project token from a build secret. This fork does not have that secret, so the build uses the default token that is in the source.
-- Updates: the app still reads the upstream update feed (`https://github.com/debpalash/VoiceStudio/releases/latest/download`). This fork does not publish its own update feed. An update from that feed installs the upstream build, which has no Sign in with publik and no publik usage counts. On macOS such an update can fail, because the upstream build has a different signature.
+- Updates: from `v0.5.7-publik.4` on, the app reads the releases of this fork (`https://github.com/Blueturboguy07/VoiceStudio/releases/latest/download`). It accepts only versions of the form `X.Y.Z-publik.N`, so it never installs an upstream file. The builds `publik.1` to `publik.3` still read the upstream feed: install a newer build once by hand.
+- For the updater, the installed app has the version `0.5.7-publik.4`. The file names and the bundle version on macOS keep `0.5.7`. A release must have `version: X.Y.Z-publik.N` in its `electron-stable-*.yml` files, and it must be the latest release of this fork.
 
 ## Source and license
 

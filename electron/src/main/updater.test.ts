@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => {
     allowDowngrade: true,
     allowPrerelease: false,
     channel: '',
+    isUpdateSupported: (_info: { version: string }): boolean | Promise<boolean> => true,
     on: vi.fn((event: string, listener: (...args: any[]) => void) => {
       const listeners = handlers.get(event) || new Set();
       listeners.add(listener);
@@ -33,7 +34,7 @@ const mocks = vi.hoisted(() => {
   return {
     app: {
       isPackaged: true,
-      getVersion: vi.fn(() => '0.5.2'),
+      getVersion: vi.fn(() => '0.5.7-publik.4'),
       getPath: vi.fn(() => 'C:\\VoiceStudio-test'),
     },
     autoUpdater,
@@ -107,7 +108,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(`electron-stable-${process.platform}-${process.arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/latest/download',
+      url: 'https://github.com/Blueturboguy07/VoiceStudio/releases/latest/download',
       channel: `electron-stable-${process.platform}-${process.arch}`,
     });
 
@@ -122,7 +123,7 @@ describe('DesktopUpdater', () => {
     expect(observed).toEqual(['checking', 'available', 'downloading', 'downloaded']);
     expect(updater.snapshot()).toMatchObject({
       status: 'downloaded',
-      currentVersion: __APP_VERSION__,
+      currentVersion: '0.5.7-publik.4',
       availableVersion: '0.5.3',
       notes: 'Ready',
       progress: 100,
@@ -150,7 +151,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(channel);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7',
+      url: 'https://github.com/Blueturboguy07/VoiceStudio/releases/download/v0.5.7',
       channel,
     });
   });
@@ -236,7 +237,7 @@ describe('DesktopUpdater', () => {
     expect(readSavedUpdateChannel()).toBe('stable');
   });
 
-  test('a saved Beta choice survives restarts and checks the newest beta or stable release', async () => {
+  test('a saved Beta choice survives restarts and checks the newest publik release', async () => {
     const platform = process.platform;
     const arch = process.arch;
     const beta = feedManifestName(platform, arch, 'direct', 'beta');
@@ -245,12 +246,12 @@ describe('DesktopUpdater', () => {
       async () =>
         new Response(
           JSON.stringify([
-            { tag_name: 'v0.5.9-beta.2', assets: [{ name: beta }] },
-            { tag_name: 'v0.5.9-beta.10', assets: [{ name: beta }] },
-            { tag_name: 'v0.5.8', assets: [{ name: stable }] },
-            { tag_name: 'v0.5.10-beta.1', draft: true, assets: [{ name: beta }] },
-            { tag_name: 'v0.5.9-beta.11', assets: [{ name: 'unrelated.txt' }] },
-            { tag_name: 'nightly', assets: [{ name: beta }] },
+            { tag_name: 'v0.5.7-publik.9', assets: [{ name: stable }] },
+            { tag_name: 'v0.5.7-publik.10', assets: [{ name: stable }] },
+            { tag_name: 'v0.6.3', assets: [{ name: stable }, { name: beta }] },
+            { tag_name: 'v0.5.7-publik.12', draft: true, assets: [{ name: stable }] },
+            { tag_name: 'v0.5.7-publik.11', assets: [{ name: 'unrelated.txt' }] },
+            { tag_name: 'v0.6.4-beta.1', assets: [{ name: beta }] },
           ]),
           { status: 200 },
         ),
@@ -261,35 +262,21 @@ describe('DesktopUpdater', () => {
     await updater.check();
 
     expect(mocks.autoUpdater.allowDowngrade).toBe(false);
-    expect(mocks.autoUpdater.channel).toBe(`electron-beta-${platform}-${arch}`);
+    expect(mocks.autoUpdater.channel).toBe(`electron-stable-${platform}-${arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9-beta.10',
-      channel: `electron-beta-${platform}-${arch}`,
+      url: 'https://github.com/Blueturboguy07/VoiceStudio/releases/download/v0.5.7-publik.10',
+      channel: `electron-stable-${platform}-${arch}`,
     });
   });
 
-  test('Beta rolls onto a stable release that passes the newest beta', async () => {
-    const stable = feedManifestName(process.platform, process.arch, 'direct', 'stable');
-    const beta = feedManifestName(process.platform, process.arch, 'direct', 'beta');
-    const feed = await resolveBetaFeed(
-      process.platform,
-      process.arch,
-      vi.fn(
-        async () =>
-          new Response(
-            JSON.stringify([
-              { tag_name: 'v0.5.9-beta.3', assets: [{ name: beta }] },
-              { tag_name: 'v0.5.9', assets: [{ name: stable }] },
-            ]),
-            { status: 200 },
-          ),
-      ),
-    );
-    expect(feed).toEqual({
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9',
-      channel: `electron-stable-${process.platform}-${process.arch}`,
-    });
+  test('offers only publik builds, never a version of upstream', async () => {
+    new DesktopUpdater();
+    const offered = (version: string) => mocks.autoUpdater.isUpdateSupported({ version });
+    expect(offered('0.5.7-publik.5')).toBe(true);
+    expect(offered('0.6.3-publik.1')).toBe(true);
+    for (const version of ['0.5.7', '0.5.8', '0.6.3', '0.6.4-beta.1'])
+      expect(offered(version)).toBe(false);
   });
 
   test('Beta feed lookup fails closed on an unusable response', async () => {
@@ -306,7 +293,7 @@ describe('DesktopUpdater', () => {
         process.arch,
         vi.fn(async () => new Response('[]', { status: 200 })),
       ),
-    ).rejects.toThrow('No beta or stable release');
+    ).rejects.toThrow('No release publishes');
   });
 
   test('switching channel persists, clears the old offer, and is refused mid-download', () => {
@@ -466,13 +453,14 @@ describe('DesktopUpdater', () => {
       new Response(
         JSON.stringify([
           {
-            tag_name: 'v0.5.2',
+            tag_name: 'v0.5.7-publik.4',
             name: 'VoiceStudio 0.5.2',
             published_at: '2026-09-12T12:00:00Z',
             prerelease: false,
             body: 'Ready',
           },
           { name: 'missing tag' },
+          { tag_name: 'v0.6.3', name: 'VoiceStudio 0.6.3' },
           {
             tag_name: 'mobile-v0.5.7-beta.2',
             name: 'mobile-v0.5.7-beta.2 — VoiceStudio mobile',
@@ -487,7 +475,7 @@ describe('DesktopUpdater', () => {
 
     await expect(listDesktopReleases(fetcher)).resolves.toEqual([
       {
-        version: '0.5.2',
+        version: '0.5.7-publik.4',
         name: 'VoiceStudio 0.5.2',
         date: '2026-09-12T12:00:00Z',
         prerelease: false,
@@ -495,7 +483,7 @@ describe('DesktopUpdater', () => {
       },
     ]);
     expect(fetcher).toHaveBeenCalledWith(
-      expect.stringContaining('/debpalash/VoiceStudio/releases?per_page=30'),
+      expect.stringContaining('/Blueturboguy07/VoiceStudio/releases?per_page=30'),
       expect.objectContaining({
         headers: expect.objectContaining({ 'User-Agent': 'VoiceStudio' }),
         signal: expect.any(AbortSignal),

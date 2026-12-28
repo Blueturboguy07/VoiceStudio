@@ -53,7 +53,7 @@ if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 setupReport({
   slug: APP_SLUG,
   app: PRODUCT_NAME,
-  version: `${__APP_VERSION__}-publik.3`,
+  version: app.isPackaged ? app.getVersion() : __APP_VERSION__,
   key: () => readCredential()?.key ?? null,
   url: process.env.PUBLIK_ORIGIN && `${process.env.PUBLIK_ORIGIN}/api/report`,
 });

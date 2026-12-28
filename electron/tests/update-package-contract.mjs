@@ -68,9 +68,10 @@ const metadataPath = resolve(releaseDir, metadataFilename);
 assert(existsSync(metadataPath), `Update metadata exists: ${basename(metadataPath)}`);
 
 const metadata = readFileSync(metadataPath, 'utf8');
-const expectedVersion = JSON.parse(
+const { version: expectedVersion, publikBuild } = JSON.parse(
   readFileSync(resolve(electronRoot, '../package.json'), 'utf8'),
-).version;
+);
+const publikVersion = `${expectedVersion}-publik.${publikBuild}`;
 const version = capture(metadata, /^version:\s*(.+)$/m, 'version');
 const fileUrl = capture(metadata, /^\s+- url:\s*(.+)$/m, 'files[0].url');
 const fileSha = capture(metadata, /^\s{4}sha512:\s*(.+)$/m, 'files[0].sha512');
@@ -79,7 +80,7 @@ const legacyPath = capture(metadata, /^path:\s*(.+)$/m, 'path');
 const legacySha = capture(metadata, /^sha512:\s*(.+)$/m, 'sha512');
 const releaseDate = capture(metadata, /^releaseDate:\s*(.+)$/m, 'releaseDate');
 
-assert.equal(version, expectedVersion, 'Update version follows the root package.json');
+assert.equal(version, publikVersion, 'Update version follows the root package.json');
 assert.equal(fileUrl, basename(fileUrl), 'Update artifact URL stays release-relative');
 assert.equal(legacyPath, fileUrl, 'Legacy path agrees with files[0].url');
 assert.equal(legacySha, fileSha, 'Legacy SHA-512 agrees with files[0].sha512');
@@ -134,7 +135,7 @@ if (platform === 'win32') {
   const updateRelease = channel.startsWith('electron-beta-') ? `v${version}` : 'latest';
   assert.equal(
     updateInfo,
-    `gh-releases-zsync|debpalash|VoiceStudio|${updateRelease}|VoiceStudio-*-linux-x64.AppImage.zsync`,
+    `gh-releases-zsync|Blueturboguy07|VoiceStudio|${updateRelease}|VoiceStudio-*-linux-x64.AppImage.zsync`,
     'External AppImage updaters follow the channel their image was built for',
   );
   const control = `${artifactPath}.zsync`;
@@ -142,7 +143,7 @@ if (platform === 'win32') {
   const header = readFileSync(control).subarray(0, 4096).toString('utf8');
   assert(
     header.includes(
-      `URL: https://github.com/debpalash/VoiceStudio/releases/download/v${expectedVersion}/${fileUrl}\n`,
+      `URL: https://github.com/Blueturboguy07/VoiceStudio/releases/download/v${publikVersion}/${fileUrl}\n`,
     ),
     'zsync downloads the matching release artifact',
   );

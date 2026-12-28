@@ -13,7 +13,12 @@ import { APP_ID, PRODUCT_NAME } from '../config/app-config.mjs';
 import { DISTRIBUTION_PROFILE, DISTRIBUTION_TARGET } from '../config/distributions.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { version } = JSON.parse(readFileSync(resolve(here, '../package.json'), 'utf-8'));
+const { version, publikBuild } = JSON.parse(
+  readFileSync(resolve(here, '../package.json'), 'utf-8'),
+);
+// publik build: the version of the installed app and of the update feed. The updater must tell
+// two builds of one upstream version apart; file names and the bundle version keep `version`.
+const publikVersion = `${version}-publik.${publikBuild}`;
 const storeMetadata = JSON.parse(readFileSync(resolve(here, '../store/metadata.json'), 'utf-8'));
 const storeIdentity = storeMetadata.identity;
 const isMacAppStore = DISTRIBUTION_TARGET === 'mac-app-store';
@@ -39,7 +44,7 @@ if (
 ) {
   throw new Error(`Unsupported Electron update channel: ${updateChannel}`);
 }
-const updateUrl = 'https://github.com/debpalash/VoiceStudio/releases/latest/download';
+const updateUrl = 'https://github.com/Blueturboguy07/VoiceStudio/releases/latest/download';
 
 export function distributionPackaging(target = DISTRIBUTION_TARGET) {
   if (target === 'snap-store') {
@@ -132,7 +137,7 @@ export default {
   appId: APP_ID,
   productName: PRODUCT_NAME,
   extraMetadata: {
-    version,
+    version: publikVersion,
     productName: PRODUCT_NAME,
     desktopName: PRODUCT_NAME,
     voicestudioDistribution: DISTRIBUTION_TARGET,
@@ -142,7 +147,7 @@ export default {
       : {}),
   },
   directories: { output: 'release', buildResources: 'build' },
-  artifactName: `${artifactPrefix}-\${version}-\${os}-\${arch}.\${ext}`,
+  artifactName: `${artifactPrefix}-${version}-\${os}-\${arch}.\${ext}`,
   // The default FUSE2 runtime cannot start on distros without libfuse.so.2.
   // v26's pinned static runtime keeps AppImage mounting independent of FUSE2.
   toolsets: { appimage: '1.0.3' },
@@ -206,6 +211,8 @@ export default {
   },
   mac: {
     icon: 'build/icons/icon.icns',
+    bundleShortVersion: version,
+    bundleVersion: version,
     entitlements: 'build/entitlements.mac.plist',
     entitlementsInherit: 'build/entitlements.mac.plist',
     // Keep unsigned artifact rehearsals at their existing signing defaults;
@@ -231,7 +238,7 @@ export default {
   },
   linux: {
     // Linux targets rewrite ${arch} to x86_64/amd64; feeds use Node's x64.
-    artifactName: `${artifactPrefix}-\${version}-linux-x64.\${ext}`,
+    artifactName: `${artifactPrefix}-${version}-linux-x64.\${ext}`,
     icon: 'build/icons/icon.png',
     syncDesktopName: true,
     target: packaging.linuxTargets,
@@ -248,6 +255,8 @@ export default {
       },
     },
   },
+  // electron-builder writes 0.5.7~publik.4, which dpkg sorts below the 0.5.7 of publik.1 to .3.
+  deb: { fpm: ['--version', `${version}+publik.${publikBuild}`] },
   ...(packaging.snapcraft ? { snapcraft: packaging.snapcraft } : {}),
   publish: packaging.publish,
 };

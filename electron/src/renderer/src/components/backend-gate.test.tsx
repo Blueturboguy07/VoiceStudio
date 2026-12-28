@@ -248,7 +248,7 @@ it('explains unsupported Windows proxy bypass rules before retrying setup', () =
   );
 });
 
-const RELEASES_URL = 'https://github.com/debpalash/VoiceStudio/releases/latest';
+const RELEASES_URL = 'https://github.com/Blueturboguy07/VoiceStudio/releases/latest';
 it('sends Apple Silicon users on the Intel build to the arm64 download (#2598)', () => {
   backendStatus.setupIssue = 'wrong_architecture';
   render(

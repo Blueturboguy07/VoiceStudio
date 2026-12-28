@@ -34,11 +34,19 @@ describe('renderer build-time globals', () => {
 
 describe('main-process app version', () => {
   // app.getVersion() reads electron/package.json, a placeholder outside packaged
-  // builds; the root package.json version reaches main as __APP_VERSION__.
+  // builds; the root package.json version reaches main as __APP_VERSION__. A packaged
+  // app may ask it: there it holds the X.Y.Z-publik.N of the build.
   it('never reads the placeholder package version', () => {
     const offenders = readdirSync(resolve(root, 'src/main'))
       .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
-      .filter((file) => /\bapp\.getVersion\(\)/.test(read(`src/main/${file}`)));
+      .filter((file) =>
+        /\bapp\.getVersion\(\)/.test(
+          read(`src/main/${file}`).replaceAll(
+            'app.isPackaged ? app.getVersion() : __APP_VERSION__',
+            '__APP_VERSION__',
+          ),
+        ),
+      );
     expect(offenders).toEqual([]);
   });
 });
