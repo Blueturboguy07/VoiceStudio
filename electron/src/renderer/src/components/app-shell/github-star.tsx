@@ -62,7 +62,10 @@ export function GithubStar() {
           <StarIcon aria-hidden="true" className="size-3.5" />
           <span>{t('support.star_short')}</span>
         </span>
-        <span className="github-star-count">{formatCount.format(stars.data ?? BUNDLED_STARS)}</span>
+        {/* Not at the smallest window width: the title of the page needs the space beside the bug button. */}
+        <span className="github-star-count max-lg:hidden">
+          {formatCount.format(stars.data ?? BUNDLED_STARS)}
+        </span>
       </TooltipTrigger>
       <TooltipContent surface="theme" side="bottom">
         {t('support.star_github')}
