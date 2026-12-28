@@ -12,14 +12,12 @@ import type { DistributionTarget } from '../../../config/distributions.mjs';
 // named runtime imports fail before the app can create a window.
 const { autoUpdater } = updaterPackage;
 
-// Two update channels, both fed by tagged GitHub releases cut from main:
-// Stable follows `vX.Y.Z` (the `latest` release); Beta follows `vX.Y.Z-beta.N`
-// prereleases and rolls onto the next stable once it passes them. GitHub's
-// `latest/download` never serves a prerelease, so Beta resolves its release
-// through the releases API (see resolveBetaFeed).
+// publik build (PUBLIK-BUILD.md): both channels follow the `vX.Y.Z-publik.N` releases of
+// this fork, never the upstream ones. Stable reads the `latest` release; Beta finds the
+// newest one through the releases API (see resolveBetaFeed).
 export type UpdateChannel = 'stable' | 'beta';
-const STABLE_FEED = 'https://github.com/debpalash/VoiceStudio/releases/latest/download';
-const RELEASES_API = 'https://api.github.com/repos/debpalash/VoiceStudio/releases?per_page=30';
+const STABLE_FEED = 'https://github.com/Blueturboguy07/VoiceStudio/releases/latest/download';
+const RELEASES_API = 'https://api.github.com/repos/Blueturboguy07/VoiceStudio/releases?per_page=30';
 
 function feedChannelName(
   platform: NodeJS.Platform = process.platform,
@@ -43,26 +41,17 @@ export function feedManifestName(
   return `${feedChannelName(platform, arch, distribution, channel)}${suffix}.yml`;
 }
 
-const RELEASE_DOWNLOAD = 'https://github.com/debpalash/VoiceStudio/releases/download';
-const RELEASE_TAG = /^v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
+const RELEASE_DOWNLOAD = 'https://github.com/Blueturboguy07/VoiceStudio/releases/download';
+const RELEASE_TAG = /^v(\d+)\.(\d+)\.(\d+)-publik\.(\d+)$/;
 
-/** Orders `vX.Y.Z-beta.N` below `vX.Y.Z`, as semver does. */
+/** Orders `vX.Y.Z-publik.N` by its numbers, as semver does. */
 function releaseRank(tag: string): number[] | null {
   const match = RELEASE_TAG.exec(tag);
   if (!match) return null;
-  return [
-    Number(match[1]),
-    Number(match[2]),
-    Number(match[3]),
-    match[4] === undefined ? Number.MAX_SAFE_INTEGER : Number(match[4]),
-  ];
+  return match.slice(1).map(Number);
 }
 
-/**
- * Beta follows the newest stable-or-beta release that publishes this platform's
- * manifest. When a stable release is the newest, Beta reads the stable manifest
- * from it, so beta users land on the final build instead of lingering on a beta.
- */
+/** The newest publik release that publishes this platform's (stable) manifest. */
 export async function resolveBetaFeed(
   platform: NodeJS.Platform = process.platform,
   arch: string = process.arch,
@@ -81,14 +70,11 @@ export async function resolveBetaFeed(
     const tag = typeof item.tag_name === 'string' ? item.tag_name : '';
     const rank = releaseRank(tag);
     if (!rank || item.draft === true || !Array.isArray(item.assets)) return [];
-    const kind = rank[3] === Number.MAX_SAFE_INTEGER ? 'stable' : 'beta';
-    const manifest = feedManifestName(platform, arch, 'direct', kind);
+    const manifest = feedManifestName(platform, arch, 'direct');
     const published = item.assets.some(
       (asset) => asset && (asset as Record<string, unknown>).name === manifest,
     );
-    return published
-      ? [{ tag, rank, channel: feedChannelName(platform, arch, 'direct', kind) }]
-      : [];
+    return published ? [{ tag, rank, channel: feedChannelName(platform, arch, 'direct') }] : [];
   });
   candidates.sort((left, right) => {
     for (let index = 0; index < left.rank.length; index += 1) {
@@ -98,8 +84,7 @@ export async function resolveBetaFeed(
     return 0;
   });
   const newest = candidates[0];
-  if (!newest)
-    throw new Error('No beta or stable release publishes an update feed for this device');
+  if (!newest) throw new Error('No release publishes an update feed for this device');
   return { url: `${RELEASE_DOWNLOAD}/${encodeURIComponent(newest.tag)}`, channel: newest.channel };
 }
 
@@ -174,7 +159,7 @@ export async function resolveUpdateFeedUrl(
   });
   const release = matchingReleases[0]?.release;
   if (!release) throw new Error(`No Microsoft Store update feed publishes ${manifest}`);
-  return `https://github.com/debpalash/VoiceStudio/releases/download/${encodeURIComponent(
+  return `https://github.com/Blueturboguy07/VoiceStudio/releases/download/${encodeURIComponent(
     release.tag_name as string,
   )}`;
 }
@@ -257,7 +242,7 @@ export class DesktopUpdater {
     if (selectable) this.channel = readSavedUpdateChannel();
     this.state = {
       status: supported ? 'idle' : 'unsupported',
-      currentVersion: __APP_VERSION__,
+      currentVersion: app.isPackaged ? app.getVersion() : __APP_VERSION__,
       progress: 0,
       channel: selectable ? this.channel : undefined,
       unsupportedReason: this.unsupportedReason() ?? undefined,
@@ -267,6 +252,11 @@ export class DesktopUpdater {
     autoUpdater.autoDownload = false;
     autoUpdater.autoInstallOnAppQuit = false;
     autoUpdater.allowDowngrade = false;
+    // Only a publik build may replace a publik build. Semver puts a plain 0.5.7 (upstream, or
+    // publik.1 to .3, whose feed has no suffix) above 0.5.7-publik.4.
+    const systemSupported = autoUpdater.isUpdateSupported;
+    autoUpdater.isUpdateSupported = (info) =>
+      RELEASE_TAG.test(`v${info.version}`) && systemSupported(info);
     autoUpdater.on('checking-for-update', () =>
       this.patch({
         status: 'checking',

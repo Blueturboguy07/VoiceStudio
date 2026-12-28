@@ -11,7 +11,9 @@ import { inflateRawSync } from 'node:zlib';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const releaseDir = resolve(root, process.argv[2] || 'release');
-const version = JSON.parse(readFileSync(resolve(root, '../package.json'), 'utf8')).version;
+const { version, publikBuild } = JSON.parse(
+  readFileSync(resolve(root, '../package.json'), 'utf8'),
+);
 const filename = `VoiceStudio-${version}-linux-x64.AppImage`;
 const image = resolve(releaseDir, filename);
 const zsync = `${image}.zsync`;
@@ -23,9 +25,9 @@ assert(
 // AppImageUpdate's `latest` skips prereleases and could roll a beta back to an
 // older stable, so a beta image is pinned to its own tag (it updates in-app).
 const isBeta = channel === 'electron-beta-linux-x64';
-const releaseTag = `v${version}`;
+const releaseTag = `v${version}-publik.${publikBuild}`;
 const manifestPath = resolve(releaseDir, `${channel}-linux.yml`);
-const updateInfo = `gh-releases-zsync|debpalash|VoiceStudio|${
+const updateInfo = `gh-releases-zsync|Blueturboguy07|VoiceStudio|${
   isBeta ? releaseTag : 'latest'
 }|VoiceStudio-*-linux-x64.AppImage.zsync`;
 
@@ -93,7 +95,7 @@ const { appendBlockmap } = require(
 const { size, sha512, blockMapSize } = await appendBlockmap(image);
 assert.equal((await stat(image)).size, size);
 
-const url = `https://github.com/debpalash/VoiceStudio/releases/download/${releaseTag}/${filename}`;
+const url = `https://github.com/Blueturboguy07/VoiceStudio/releases/download/${releaseTag}/${filename}`;
 execFileSync('zsyncmake', ['-u', url, '-o', zsync, image], { stdio: 'inherit' });
 
 const manifest = readFileSync(manifestPath, 'utf8');

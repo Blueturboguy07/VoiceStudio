@@ -82,8 +82,6 @@ jobs:
       run:
         shell: bash
     env:
-      # The n of the release tag v<version>-publik.<n> these files are for (the AppImage .zsync URL).
-      PUBLIK_BUILD: '3'
       VOICESTUDIO_RUST_TARGET: ${{ matrix.target }}
       VOICESTUDIO_UPDATE_CHANNEL: electron-stable-${{ matrix.platform }}-${{ matrix.arch }}
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -156,15 +154,6 @@ jobs:
           fi
           node tests/packaging-contract.mjs --artifact
           node tests/update-package-contract.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
-          if [ "$RUNNER_OS" = Linux ]; then
-            # The .zsync that embed-appimage-update.mjs wrote names the upstream copy of the
-            # AppImage as its download URL, and that copy has other bytes. Write it again for
-            # the same AppImage with the URL of this fork's release, so the file is correct.
-            VERSION=$(node -p "require('../package.json').version")
-            IMAGE="VoiceStudio-$VERSION-linux-x64.AppImage"
-            (cd release && zsyncmake -u "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION-publik.$PUBLIK_BUILD/$IMAGE" -o "$IMAGE.zsync" "$IMAGE")
-            head -c 4096 "release/$IMAGE.zsync" | grep -a -E '^(Filename|URL|Length|SHA-1):'
-          fi
           node ../scripts/create_store_artifact_manifest.mjs --platform=${{ matrix.platform }} --arch=${{ matrix.arch }}
       - name: The packaged app holds the publik module, the gate preload and the app token
         run: |
@@ -193,6 +182,7 @@ jobs:
           NODE
           if [ "$RUNNER_OS" != Linux ]; then
             echo "app-update.yml:"; cat "$RESOURCES/app-update.yml"
+            grep -q "github.com/Blueturboguy07/VoiceStudio/releases/" "$RESOURCES/app-update.yml"
           fi
       - name: Describe the release files
         working-directory: electron/release

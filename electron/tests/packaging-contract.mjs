@@ -80,7 +80,7 @@ const storeLabel = {
 }[DISTRIBUTION_TARGET];
 assert.equal(
   config.artifactName,
-  `${PRODUCT_NAME}-${storeLabel ?? ''}\${version}-\${os}-\${arch}.\${ext}`,
+  `${PRODUCT_NAME}-${storeLabel ?? ''}${JSON.parse(readFileSync(resolve(root, '../package.json'), 'utf8')).version}-\${os}-\${arch}.\${ext}`,
   'Direct downloads are VoiceStudio-<version>-<os>-<arch>; store packages stay labelled',
 );
 assert.equal(
@@ -202,9 +202,10 @@ if (process.env.VOICESTUDIO_RUST_TARGET || process.env.VOICESTUDIO_BUNDLED_UV) {
 if (artifactRequested && bundledUvSource) {
   assert(existsSync(resolve(artifactResources, bundledUvSource.to)), 'Packaged uv executable');
 }
+const rootPackage = JSON.parse(readFileSync(resolve(root, '../package.json'), 'utf8'));
 assert.equal(
   config.extraMetadata.version,
-  JSON.parse(readFileSync(resolve(root, '../package.json'))).version,
+  `${rootPackage.version}-publik.${rootPackage.publikBuild}`,
 );
 const platformIcons = {
   win: 'build/icons/icon.ico',
