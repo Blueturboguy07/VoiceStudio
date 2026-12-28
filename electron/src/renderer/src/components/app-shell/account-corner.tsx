@@ -25,7 +25,9 @@ function BugButton() {
  * name, or Sign in) with the notifications bell to its right, and left of them the bug button.
  *
  * Windows/Linux draw their window buttons over the right 148px (titleBarOverlay),
- * so the corner sits just left of them; on macOS it sits at the edge. While it
+ * so the corner sits just left of them; on macOS it sits at the edge. In a
+ * right-to-left language the navigation and the title of the side panel are on
+ * the right, so there the corner sits left of that title. While it
  * shows, `--corner-space` widens every page title bar's right padding
  * (globals.css), so it never covers a page's own buttons.
  */
@@ -60,6 +62,7 @@ export function AccountCorner({ notificationsEnabled }: { notificationsEnabled: 
         // Spans the 52px title bar so the corner centres on the same line as every header control.
         'app-no-drag fixed top-0 z-50 flex h-[52px] items-center gap-1',
         isMac() ? 'right-3.5' : 'right-[148px]',
+        'rtl:right-[172px]',
       )}
     >
       <BugButton />
