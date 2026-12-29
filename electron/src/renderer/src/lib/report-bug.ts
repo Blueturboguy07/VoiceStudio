@@ -33,6 +33,13 @@ function words() {
     done: i18n.t('publikReport.done'),
     failed: i18n.t('publikReport.failed'),
     kept: i18n.t('publikReport.kept'),
+    reply: i18n.t('publikReport.reply'),
+    stepTitle: i18n.t('publikReport.stepTitle'),
+    stepText: i18n.t('publikReport.stepText'),
+    stepPlace: i18n.t('publikReport.stepPlace'),
+    stepReply: i18n.t('publikReport.stepReply'),
+    stepSend: i18n.t('publikReport.stepSend'),
+    stepOk: i18n.t('publikReport.stepOk'),
   };
 }
 

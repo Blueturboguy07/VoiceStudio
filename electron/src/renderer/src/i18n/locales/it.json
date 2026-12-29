@@ -4348,15 +4348,15 @@
   "publikReport": {
     "title": "Segnala un bug",
     "close": "Chiudi",
-    "what": "Che cosa è andato storto?",
-    "whatHint": "Che cosa hai fatto? Che cosa è successo? Che cosa ti aspettavi?",
+    "what": "Che cosa non va, o qual è la tua idea?",
+    "whatHint": "Che cosa hai fatto? Che cosa è successo? Che cosa vorresti vedere?",
     "pictures": "Schermate (facoltative)",
     "picture": "Schermata",
     "add": "Aggiungi schermata",
     "remove": "Rimuovi schermata",
     "badPicture": "Questa immagine non si apre.",
     "email": "E-mail (facoltativa)",
-    "emailHint": "Ti scriviamo quando è risolto",
+    "emailHint": "Ti risponderemo entro 24 ore",
     "badEmail": "Controlla l’indirizzo e-mail.",
     "also": "Inviato anche:",
     "key": "Viene inviata anche la chiave publik di questa app, se c’è. Se hai effettuato l’accesso, possiamo rispondere al tuo account publik.",
@@ -4366,6 +4366,13 @@
     "thanks": "Grazie. Ora è in mano a chi sviluppa {app}.",
     "done": "Fine",
     "failed": "La segnalazione non è stata inviata. Controlla la connessione a internet e riprova.",
-    "kept": "Il tuo testo resta qui."
+    "kept": "Il tuo testo resta qui.",
+    "reply": "Ti risponderemo entro 24 ore.",
+    "stepTitle": "Hai trovato un bug? Hai un’idea?",
+    "stepText": "Premi questo pulsante {place} in qualsiasi momento. Dicci che cosa non funziona, che cosa ti manca o che cosa pensi di {app}.",
+    "stepPlace": "in alto a destra",
+    "stepReply": "Lascia la tua email e ti risponderemo entro 24 ore.",
+    "stepSend": "Invia feedback",
+    "stepOk": "Ho capito"
   }
 }

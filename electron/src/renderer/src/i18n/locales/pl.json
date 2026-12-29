@@ -4354,15 +4354,15 @@
   "publikReport": {
     "title": "Zgłoś błąd",
     "close": "Zamknij",
-    "what": "Co poszło nie tak?",
-    "whatHint": "Co robiłeś? Co się stało? Czego oczekiwałeś?",
+    "what": "Co poszło nie tak albo jaki masz pomysł?",
+    "whatHint": "Co robiłeś? Co się stało? Czego Ci brakuje?",
     "pictures": "Zrzuty ekranu (opcjonalnie)",
     "picture": "Zrzut ekranu",
     "add": "Dodaj zrzut ekranu",
     "remove": "Usuń zrzut ekranu",
     "badPicture": "Ten obraz się nie otwiera.",
     "email": "E-mail (opcjonalnie)",
-    "emailHint": "Napiszemy, gdy błąd zostanie naprawiony",
+    "emailHint": "Odpowiemy w ciągu 24 godzin",
     "badEmail": "Sprawdź adres e-mail.",
     "also": "Wysyłane również:",
     "key": "Jeśli ta aplikacja ma klucz publik, też zostanie wysłany. Gdy jesteś zalogowany, możemy odpowiedzieć na Twoje konto publik.",
@@ -4372,6 +4372,13 @@
     "thanks": "Dziękujemy. Trafiło do twórców {app}.",
     "done": "Gotowe",
     "failed": "Zgłoszenie nie zostało wysłane. Sprawdź połączenie z internetem i spróbuj ponownie.",
-    "kept": "Twój tekst zostaje tutaj."
+    "kept": "Twój tekst zostaje tutaj.",
+    "reply": "Odpowiemy w ciągu 24 godzin.",
+    "stepTitle": "Znalazłeś błąd? Masz pomysł?",
+    "stepText": "Naciśnij ten przycisk {place} w dowolnej chwili. Napisz, co nie działa, czego brakuje i co myślisz o {app}.",
+    "stepPlace": "w prawym górnym rogu",
+    "stepReply": "Zostaw swój e-mail, a odpowiemy w ciągu 24 godzin.",
+    "stepSend": "Wyślij opinię",
+    "stepOk": "Rozumiem"
   }
 }

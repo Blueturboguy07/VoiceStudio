@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Rapportera en bugg",
     "close": "Stäng",
-    "what": "Vad gick fel?",
-    "whatHint": "Vad gjorde du? Vad hände? Vad hade du väntat dig?",
+    "what": "Vad gick fel, eller vad är din idé?",
+    "whatHint": "Vad gjorde du? Vad hände? Vad vill du se?",
     "pictures": "Skärmbilder (valfritt)",
     "picture": "Skärmbild",
     "add": "Lägg till skärmbild",
     "remove": "Ta bort skärmbild",
     "badPicture": "Den här bilden går inte att öppna.",
     "email": "E-post (valfritt)",
-    "emailHint": "Vi skriver till dig när det är åtgärdat",
+    "emailHint": "Vi svarar inom 24 timmar",
     "badEmail": "Kontrollera e-postadressen.",
     "also": "Skickas också:",
     "key": "Appens publik-nyckel skickas också med, om den finns. Om du är inloggad kan vi svara till ditt publik-konto.",
@@ -4364,6 +4364,13 @@
     "thanks": "Tack. Den finns nu hos dem som utvecklar {app}.",
     "done": "Klar",
     "failed": "Rapporten skickades inte. Kontrollera internetanslutningen och försök igen.",
-    "kept": "Din text finns kvar här."
+    "kept": "Din text finns kvar här.",
+    "reply": "Vi svarar inom 24 timmar.",
+    "stepTitle": "Hittat ett fel? Har du en idé?",
+    "stepText": "Tryck på den här knappen {place} när som helst. Berätta vad som inte fungerar, vad du saknar eller vad du tycker om {app}.",
+    "stepPlace": "uppe till höger",
+    "stepReply": "Lämna din e-postadress så svarar vi inom 24 timmar.",
+    "stepSend": "Skicka feedback",
+    "stepOk": "Jag förstår"
   }
 }

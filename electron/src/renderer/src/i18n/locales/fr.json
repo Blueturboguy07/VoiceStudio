@@ -4348,15 +4348,15 @@
   "publikReport": {
     "title": "Signaler un bug",
     "close": "Fermer",
-    "what": "Qu’est-ce qui n’a pas marché ?",
-    "whatHint": "Qu’avez-vous fait ? Que s’est-il passé ? Qu’attendiez-vous ?",
+    "what": "Qu’est-ce qui n’a pas marché, ou quelle est votre idée ?",
+    "whatHint": "Qu’avez-vous fait ? Que s’est-il passé ? Que voulez-vous voir ?",
     "pictures": "Captures d’écran (facultatif)",
     "picture": "Capture d’écran",
     "add": "Ajouter une capture",
     "remove": "Retirer la capture",
     "badPicture": "Cette image ne s’ouvre pas.",
     "email": "E-mail (facultatif)",
-    "emailHint": "Nous vous écrivons quand c’est corrigé",
+    "emailHint": "Nous vous répondrons sous 24 heures",
     "badEmail": "Vérifiez l’adresse e-mail.",
     "also": "Également envoyé :",
     "key": "La clé publik de cette application est aussi envoyée, s’il y en a une. Si vous êtes connecté, nous pouvons répondre à votre compte publik.",
@@ -4366,6 +4366,13 @@
     "thanks": "Merci. Il est maintenant entre les mains de l’équipe de {app}.",
     "done": "Terminé",
     "failed": "Le rapport n’a pas été envoyé. Vérifiez votre connexion internet et réessayez.",
-    "kept": "Votre texte reste ici."
+    "kept": "Votre texte reste ici.",
+    "reply": "Nous vous répondrons sous 24 heures.",
+    "stepTitle": "Un bug ? Une idée ?",
+    "stepText": "Appuyez à tout moment sur ce bouton {place}. Dites-nous ce qui ne marche pas, ce qui vous manque ou ce que vous pensez de {app}.",
+    "stepPlace": "en haut à droite",
+    "stepReply": "Laissez votre e-mail et nous vous répondrons sous 24 heures.",
+    "stepSend": "Envoyer un avis",
+    "stepOk": "Compris"
   }
 }

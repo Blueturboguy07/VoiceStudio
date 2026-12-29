@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Report a Bug",
     "close": "Close",
-    "what": "What went wrong?",
-    "whatHint": "What did you do? What happened? What did you expect?",
+    "what": "What went wrong, or what is your idea?",
+    "whatHint": "What did you do? What happened? What do you want to see?",
     "pictures": "Screenshots (optional)",
     "picture": "Screenshot",
     "add": "Add Screenshot",
     "remove": "Remove Screenshot",
     "badPicture": "This picture does not open.",
     "email": "Email (optional)",
-    "emailHint": "We write to you when it is fixed",
+    "emailHint": "We will respond to you within 24 hours",
     "badEmail": "Check the email address.",
     "also": "Also sent:",
     "key": "The publik key of this app goes with it too, if there is one. When you are signed in, we can then answer to your publik account.",
@@ -4364,6 +4364,13 @@
     "thanks": "Thank you. It is now with the people who build {app}.",
     "done": "Done",
     "failed": "The report was not sent. Check your internet connection and try again.",
-    "kept": "Your text stays here."
+    "kept": "Your text stays here.",
+    "reply": "We will respond to you within 24 hours.",
+    "stepTitle": "Found a bug? Have an idea?",
+    "stepText": "Press this button {place} at any time. Tell us what is broken, what you miss, or what you think of {app}.",
+    "stepPlace": "at the top right",
+    "stepReply": "Leave your email, and we will respond to you within 24 hours.",
+    "stepSend": "Send Feedback",
+    "stepOk": "Got It"
   }
 }

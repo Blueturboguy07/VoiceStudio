@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Hata bildir",
     "close": "Kapat",
-    "what": "Ne ters gitti?",
-    "whatHint": "Ne yaptınız? Ne oldu? Ne bekliyordunuz?",
+    "what": "Ne ters gitti ya da fikriniz nedir?",
+    "whatHint": "Ne yaptınız? Ne oldu? Ne görmek istersiniz?",
     "pictures": "Ekran görüntüleri (isteğe bağlı)",
     "picture": "Ekran görüntüsü",
     "add": "Ekran görüntüsü ekle",
     "remove": "Ekran görüntüsünü kaldır",
     "badPicture": "Bu resim açılmıyor.",
     "email": "E-posta (isteğe bağlı)",
-    "emailHint": "Düzelince size yazarız",
+    "emailHint": "24 saat içinde yanıt vereceğiz",
     "badEmail": "E-posta adresini kontrol edin.",
     "also": "Ayrıca gönderilen:",
     "key": "Varsa bu uygulamanın publik anahtarı da gönderilir. Oturum açtıysanız publik hesabınıza yanıt verebiliriz.",
@@ -4364,6 +4364,13 @@
     "thanks": "Teşekkürler. Artık {app} uygulamasını geliştirenlerde.",
     "done": "Bitti",
     "failed": "Rapor gönderilmedi. İnternet bağlantınızı kontrol edip yeniden deneyin.",
-    "kept": "Metniniz burada kalır."
+    "kept": "Metniniz burada kalır.",
+    "reply": "24 saat içinde yanıt vereceğiz.",
+    "stepTitle": "Hata mı buldunuz? Bir fikriniz mi var?",
+    "stepText": "{place} bulunan bu düğmeye istediğiniz zaman basın. Neyin bozuk olduğunu, neyi eksik bulduğunuzu ya da {app} hakkında ne düşündüğünüzü yazın.",
+    "stepPlace": "Sağ üstte",
+    "stepReply": "E-posta adresinizi bırakın, 24 saat içinde yanıt verelim.",
+    "stepSend": "Geri Bildirim Gönder",
+    "stepOk": "Anladım"
   }
 }
