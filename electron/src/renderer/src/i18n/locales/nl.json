@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Een bug melden",
     "close": "Sluiten",
-    "what": "Wat ging er mis?",
-    "whatHint": "Wat deed je? Wat gebeurde er? Wat had je verwacht?",
+    "what": "Wat ging er mis, of wat is je idee?",
+    "whatHint": "Wat deed je? Wat gebeurde er? Wat wil je zien?",
     "pictures": "Schermafbeeldingen (optioneel)",
     "picture": "Schermafbeelding",
     "add": "Schermafbeelding toevoegen",
     "remove": "Schermafbeelding verwijderen",
     "badPicture": "Deze afbeelding kan niet worden geopend.",
     "email": "E-mail (optioneel)",
-    "emailHint": "We mailen je als het is opgelost",
+    "emailHint": "We reageren binnen 24 uur",
     "badEmail": "Controleer het e-mailadres.",
     "also": "Ook verzonden:",
     "key": "De publik-sleutel van deze app gaat ook mee, als die er is. Als je bent ingelogd, kunnen we op je publik-account antwoorden.",
@@ -4364,6 +4364,13 @@
     "thanks": "Bedankt. De makers van {app} hebben hem nu.",
     "done": "Klaar",
     "failed": "De melding is niet verzonden. Controleer je internetverbinding en probeer het opnieuw.",
-    "kept": "Je tekst blijft hier staan."
+    "kept": "Je tekst blijft hier staan.",
+    "reply": "We reageren binnen 24 uur.",
+    "stepTitle": "Een bug gevonden? Een idee?",
+    "stepText": "Druk op elk moment op deze knop {place}. Vertel ons wat er stuk is, wat je mist of wat je van {app} vindt.",
+    "stepPlace": "rechtsboven",
+    "stepReply": "Laat je e-mailadres achter, dan reageren we binnen 24 uur.",
+    "stepSend": "Feedback sturen",
+    "stepOk": "Begrepen"
   }
 }

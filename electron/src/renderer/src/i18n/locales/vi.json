@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Báo lỗi",
     "close": "Đóng",
-    "what": "Đã xảy ra lỗi gì?",
-    "whatHint": "Bạn đã làm gì? Điều gì đã xảy ra? Bạn mong đợi điều gì?",
+    "what": "Đã xảy ra lỗi gì, hoặc ý tưởng của bạn là gì?",
+    "whatHint": "Bạn đã làm gì? Chuyện gì đã xảy ra? Bạn muốn thấy gì?",
     "pictures": "Ảnh chụp màn hình (không bắt buộc)",
     "picture": "Ảnh chụp màn hình",
     "add": "Thêm ảnh chụp",
     "remove": "Xóa ảnh chụp",
     "badPicture": "Không mở được ảnh này.",
     "email": "Email (không bắt buộc)",
-    "emailHint": "Chúng tôi sẽ viết cho bạn khi lỗi được sửa",
+    "emailHint": "Chúng tôi sẽ trả lời bạn trong vòng 24 giờ",
     "badEmail": "Hãy kiểm tra địa chỉ email.",
     "also": "Cũng được gửi:",
     "key": "Khóa publik của ứng dụng này cũng được gửi, nếu có. Khi bạn đã đăng nhập, chúng tôi có thể trả lời vào tài khoản publik của bạn.",
@@ -4364,6 +4364,13 @@
     "thanks": "Cảm ơn bạn. Người phát triển {app} đã nhận được.",
     "done": "Xong",
     "failed": "Chưa gửi được báo cáo. Hãy kiểm tra kết nối internet rồi thử lại.",
-    "kept": "Nội dung của bạn vẫn còn ở đây."
+    "kept": "Nội dung của bạn vẫn còn ở đây.",
+    "reply": "Chúng tôi sẽ trả lời bạn trong vòng 24 giờ.",
+    "stepTitle": "Gặp lỗi? Có ý tưởng?",
+    "stepText": "Nhấn nút này {place} bất cứ lúc nào. Hãy cho chúng tôi biết điều gì bị hỏng, bạn còn thiếu gì, hoặc bạn nghĩ gì về {app}.",
+    "stepPlace": "ở góc trên bên phải",
+    "stepReply": "Để lại email, chúng tôi sẽ trả lời bạn trong vòng 24 giờ.",
+    "stepSend": "Gửi phản hồi",
+    "stepOk": "Đã hiểu"
   }
 }

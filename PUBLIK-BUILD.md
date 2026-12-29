@@ -27,6 +27,7 @@ Nothing else is changed. The upstream version stays `0.5.7`; the number of the p
 
 | Tag | What changed |
 |---|---|
+| `v0.5.7-publik.5` | A one-time step shows where to report a bug or send an idea. |
 | `v0.5.7-publik.4` | The app gets its updates from the releases of this fork, not from upstream. |
 | `v0.5.7-publik.3` | Report a Bug: a button at the top right, on the sign-in window and on the app's icon opens a page that goes to publik. It replaces the report form that opened a GitHub issue with system facts and log lines. |
 | `v0.5.7-publik.2` | The app opens with Sign in with publik. The publik module replaces the telemetry v1 client: one file holds the sign-in and the usage counts, and a count carries this computer's publik key. |

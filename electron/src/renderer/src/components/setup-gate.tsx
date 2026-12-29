@@ -3,7 +3,9 @@ import { ModelStoreShownContext } from '@/features/settings/model-list/model-sto
 import { AnalyticsConsent } from './analytics-consent';
 import { AccountConsent } from './account-consent';
 import { SetupRecovery } from './setup-recovery';
+import { FeedbackSetupCard } from './feedback-setup-card';
 import { useEffect, useState, type ReactNode } from 'react';
+import '@/lib/publik-report.js';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -228,6 +230,7 @@ export function SetupGate({ children }: { children: ReactNode }) {
               )}
               {step === 3 && (
                 <div className="space-y-6">
+                  <FeedbackSetupCard />
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {t('setup.ready_desc')}
                   </p>
@@ -275,6 +278,7 @@ export function SetupGate({ children }: { children: ReactNode }) {
                     queryClient.invalidateQueries({ queryKey: ['engines'] }),
                   ]);
                   rememberSetupCompleted();
+                  void PublikReport.stepSeen(); // the last setup page showed it
                   setSetupInProgress(false);
                   setNeeded(false);
                   queueMicrotask(() => window.dispatchEvent(new Event(FIRST_SOUND_EVENT)));

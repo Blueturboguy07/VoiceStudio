@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Fehler melden",
     "close": "Schließen",
-    "what": "Was ist schiefgelaufen?",
-    "whatHint": "Was hast du getan? Was ist passiert? Was hast du erwartet?",
+    "what": "Was ist schiefgelaufen, oder was ist deine Idee?",
+    "whatHint": "Was hast du getan? Was ist passiert? Was wünschst du dir?",
     "pictures": "Bildschirmfotos (optional)",
     "picture": "Bildschirmfoto",
     "add": "Bildschirmfoto hinzufügen",
     "remove": "Bildschirmfoto entfernen",
     "badPicture": "Dieses Bild lässt sich nicht öffnen.",
     "email": "E-Mail (optional)",
-    "emailHint": "Wir schreiben dir, wenn es behoben ist",
+    "emailHint": "Wir antworten dir innerhalb von 24 Stunden",
     "badEmail": "Prüfe die E-Mail-Adresse.",
     "also": "Außerdem gesendet:",
     "key": "Der publik-Schlüssel dieser App wird mitgesendet, falls vorhanden. Wenn du angemeldet bist, können wir an dein publik-Konto antworten.",
@@ -4364,6 +4364,13 @@
     "thanks": "Danke. Er liegt jetzt bei den Leuten, die {app} entwickeln.",
     "done": "Fertig",
     "failed": "Der Bericht wurde nicht gesendet. Prüfe deine Internetverbindung und versuche es erneut.",
-    "kept": "Dein Text bleibt hier."
+    "kept": "Dein Text bleibt hier.",
+    "reply": "Wir antworten dir innerhalb von 24 Stunden.",
+    "stepTitle": "Fehler gefunden? Eine Idee?",
+    "stepText": "Drücke jederzeit diesen Knopf {place}. Sag uns, was nicht geht, was dir fehlt oder was du von {app} hältst.",
+    "stepPlace": "oben rechts",
+    "stepReply": "Gib deine E-Mail-Adresse an, und wir antworten dir innerhalb von 24 Stunden.",
+    "stepSend": "Feedback senden",
+    "stepOk": "Verstanden"
   }
 }

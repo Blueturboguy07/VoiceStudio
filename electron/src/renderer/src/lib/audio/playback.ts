@@ -47,6 +47,9 @@ export function claimPlayback(stop: () => void, source: string, group?: string):
   };
 }
 
+/** True while something plays. */
+export const hasActivePlayback = (): boolean => current.length > 0;
+
 /** Stop whatever is playing (no-op when idle). */
 export function stopActivePlayback(): void {
   if (!current.length) return;

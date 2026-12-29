@@ -27,3 +27,10 @@ test('the page file has no words that look like an import statement', () => {
     /(?<=\s|^|;)import\s*([\s"']*[\p{L}\p{M}\w\t\n\r $*,/{}@.]+from\s*)?["'][^"']+["']/mu,
   );
 });
+
+test('the onboarding step is on the last setup page and on the first quiet main page', () => {
+  assert.match(read('renderer/src/components/setup-gate.tsx'), /<FeedbackSetupCard \/>/);
+  assert.match(read('renderer/src/components/setup-gate.tsx'), /PublikReport\.stepSeen\(\)/);
+  assert.match(read('renderer/src/components/app-shell/app-shell.tsx'), /PublikReport\.step\(/);
+  assert.match(read('renderer/src/lib/publik-report.js'), /Found a bug\? Have an idea\?/);
+});

@@ -1,7 +1,7 @@
 {
   "name": "omnivoice-studio-monorepo",
   "version": "0.5.7",
-  "publikBuild": 4,
+  "publikBuild": 5,
   "license": "AGPL-3.0-only",
   "private": true,
   "packageManager": "bun@1.4.2",

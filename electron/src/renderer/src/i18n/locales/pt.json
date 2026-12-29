@@ -4348,15 +4348,15 @@
   "publikReport": {
     "title": "Reportar um erro",
     "close": "Fechar",
-    "what": "O que deu errado?",
-    "whatHint": "O que você fez? O que aconteceu? O que você esperava?",
+    "what": "O que deu errado, ou qual é a sua ideia?",
+    "whatHint": "O que você fez? O que aconteceu? O que você quer ver?",
     "pictures": "Capturas de tela (opcional)",
     "picture": "Captura de tela",
     "add": "Adicionar captura",
     "remove": "Remover captura",
     "badPicture": "Esta imagem não abre.",
     "email": "E-mail (opcional)",
-    "emailHint": "Escrevemos quando estiver corrigido",
+    "emailHint": "Responderemos em até 24 horas",
     "badEmail": "Verifique o endereço de e-mail.",
     "also": "Também é enviado:",
     "key": "A chave publik deste app também é enviada, se houver. Se você tiver iniciado sessão, podemos responder à sua conta publik.",
@@ -4366,6 +4366,13 @@
     "thanks": "Obrigado. Agora está com quem desenvolve o {app}.",
     "done": "Concluído",
     "failed": "O relatório não foi enviado. Verifique sua conexão com a internet e tente de novo.",
-    "kept": "Seu texto continua aqui."
+    "kept": "Seu texto continua aqui.",
+    "reply": "Responderemos em até 24 horas.",
+    "stepTitle": "Encontrou um bug? Tem uma ideia?",
+    "stepText": "Pressione este botão {place} a qualquer momento. Conte o que não funciona, o que faz falta ou o que você acha do {app}.",
+    "stepPlace": "no canto superior direito",
+    "stepReply": "Deixe seu e-mail e responderemos em até 24 horas.",
+    "stepSend": "Enviar feedback",
+    "stepOk": "Entendi"
   }
 }

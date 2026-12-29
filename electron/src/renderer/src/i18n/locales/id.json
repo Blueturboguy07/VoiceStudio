@@ -4346,15 +4346,15 @@
   "publikReport": {
     "title": "Laporkan bug",
     "close": "Tutup",
-    "what": "Apa yang salah?",
-    "whatHint": "Apa yang Anda lakukan? Apa yang terjadi? Apa yang Anda harapkan?",
+    "what": "Apa yang bermasalah, atau apa ide Anda?",
+    "whatHint": "Apa yang Anda lakukan? Apa yang terjadi? Apa yang ingin Anda lihat?",
     "pictures": "Tangkapan layar (opsional)",
     "picture": "Tangkapan layar",
     "add": "Tambah tangkapan layar",
     "remove": "Hapus tangkapan layar",
     "badPicture": "Gambar ini tidak bisa dibuka.",
     "email": "Email (opsional)",
-    "emailHint": "Kami akan menulis kepada Anda setelah diperbaiki",
+    "emailHint": "Kami akan membalas Anda dalam 24 jam",
     "badEmail": "Periksa alamat email.",
     "also": "Juga dikirim:",
     "key": "Kunci publik aplikasi ini juga dikirim, jika ada. Jika Anda sudah masuk, kami dapat membalas ke akun publik Anda.",
@@ -4364,6 +4364,13 @@
     "thanks": "Terima kasih. Sekarang sudah diterima pembuat {app}.",
     "done": "Selesai",
     "failed": "Laporan tidak terkirim. Periksa koneksi internet Anda lalu coba lagi.",
-    "kept": "Teks Anda tetap di sini."
+    "kept": "Teks Anda tetap di sini.",
+    "reply": "Kami akan membalas Anda dalam 24 jam.",
+    "stepTitle": "Menemukan bug? Punya ide?",
+    "stepText": "Tekan tombol ini {place} kapan saja. Beri tahu kami apa yang rusak, apa yang kurang, atau pendapat Anda tentang {app}.",
+    "stepPlace": "di kanan atas",
+    "stepReply": "Tulis email Anda, dan kami akan membalas dalam 24 jam.",
+    "stepSend": "Kirim Masukan",
+    "stepOk": "Mengerti"
   }
 }

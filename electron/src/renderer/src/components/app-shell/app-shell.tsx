@@ -1,3 +1,8 @@
+import { useEffect, useRef } from 'react';
+import '@/lib/publik-report.js';
+import { hasActiveAppWork } from '@/lib/app-activity';
+import { hasActivePlayback } from '@/lib/audio/playback';
+import { setupWasCompleted } from '@/lib/setup-progress';
 import { WorkspaceSidebar } from './workspace-sidebar';
 import { ContextSidebar } from './context-sidebar';
 import { CommandPalette } from '@/components/command-palette';
@@ -19,6 +24,18 @@ export function AppShell() {
   const shellOnly = pathname.startsWith('/settings') || pathname === '/pro';
   const macWorkspace = isMac() && !shellOnly;
   const SettingsWorkspace = pathname === '/settings/openapi' ? 'div' : 'main';
+  // The onboarding step of publik, for a person who did not see it on the last setup page:
+  // one time, on the first quiet main page.
+  const quiet = useRef(false);
+  quiet.current = !shellOnly && isBackendReachable(backend.stage);
+  useEffect(
+    () =>
+      PublikReport.step({
+        ready: () =>
+          quiet.current && setupWasCompleted() && !hasActiveAppWork() && !hasActivePlayback(),
+      }),
+    [],
+  );
   return (
     <div
       className={cn(
