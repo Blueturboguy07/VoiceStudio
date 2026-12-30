@@ -89,7 +89,10 @@ def test_pull_request_changes_that_affect_the_result_rerun_the_check():
     # New commits, (un)applying `cla-override`, and editing `Supersedes #N`
     # all change who must sign, so each must refresh the CLA status.
     assert {"opened", "synchronize", "reopened", "closed", "labeled", "unlabeled", "edited"} <= types
-    assert workflow["jobs"]["cla"]["if"].startswith("github.event_name == 'pull_request_target' ||")
+    # Only the original project runs the check; there, each of these events reruns it.
+    assert workflow["jobs"]["cla"]["if"].startswith(
+        "github.repository_owner == 'debpalash' && ( github.event_name == 'pull_request_target' ||"
+    )
 
 
 def test_published_agreements_are_never_edited():

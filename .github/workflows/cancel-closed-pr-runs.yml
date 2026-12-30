@@ -33,6 +33,8 @@ concurrency:
 jobs:
   cancel:
     name: Cancel unfinished runs
+    # Only in the original project: in a copy this run does nothing useful.
+    if: github.repository_owner == 'debpalash'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
